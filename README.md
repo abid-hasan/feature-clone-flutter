@@ -40,6 +40,17 @@ In Codex start with `$feature-clone-flutter` instead. Notes are optional. Ordina
 
 Your look is read again on every run, so a redesign needs no change to the skill. Notes and screenshots go to `.feature-clone/` in the project, which ignores itself in git. The skill does not commit.
 
+## Learning loop
+
+For several features, or to make the skill better while it works, use two models:
+
+1. A worker builds one feature with the skill.
+2. A stronger model, the brain, compares the result with the original app and with yours.
+3. If the clone is not right, the brain improves the skill's own instructions, and the worker tries again with them.
+4. Every round is committed to the skill's repository and can be pushed. Then the next feature starts with the improved skill.
+
+[LEARNINGS.md](LEARNINGS.md) shows what each round changed. [How to run it](skills/feature-clone-flutter/references/learning.md). The safety limits of the skill cannot be changed by the loop, and it refuses to publish text containing your user name, paths, device or project name.
+
 ## Install
 
 You need macOS or Linux, Python 3.9+, Flutter, the Android SDK, and an emulator image with Google Play. Sign in to the Play Store on the emulator once, with English as its language. ImageMagick and ffmpeg are useful but optional.

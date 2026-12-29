@@ -13,6 +13,10 @@ The behaviour comes from the other app. The look, structure and conventions come
 
 Ask only when the link, the feature names or the Flutter project is missing, and ask it all at the start. Otherwise work to the end without questions or approval stops. Being asked to run this skill covers downloading and generating assets. When a choice comes up, take the option closest to how the project already does things, write it with the reason in `decisions.md`, and go on. If one feature is blocked, record why and continue with the others.
 
+## Several features, or a run that should improve the skill
+
+When the user wants features built one by one with a stronger model checking a worker, or asks for the learning loop, read [references/learning.md](references/learning.md) and start its script. If your prompt already names you the worker or the brain of that loop, do only that part.
+
 ## Limits
 
 - **The user's notes and the project's own rules win** over this skill, in that order.
@@ -25,7 +29,7 @@ Ask only when the link, the feature names or the Flutter project is missing, and
 
 ## Work folder
 
-`<project>/.feature-clone/<package>/`. First create `<project>/.feature-clone/.gitignore` containing `*`, so nothing in it can reach the user's repository. It holds:
+`<project>/.feature-clone/<package>/<feature>/`, one per feature. First create `<project>/.feature-clone/.gitignore` containing `*`, so nothing in it can reach the user's repository. It holds:
 
 - `progress.md`: the step reached, the device serial, what is left. Update it after every step. If it exists for the same request, continue from it.
 - `host.md`, `spec.md`, `decisions.md`, `assets.csv`.
@@ -84,7 +88,7 @@ Then review the full change against the project's rules and `host.md`. `flutter 
 
 ## 8. Finish
 
-Uninstall the studied app if this run installed it (`scout.py uninstall`) and shut down only an emulator you booted. Report in the user's language, briefly:
+Uninstall the studied app if this run installed it (`scout.py uninstall`), unless more features of it follow, and shut down only an emulator you booted. Report in the user's language, briefly:
 
 - each feature: done, partly done or blocked, and how to open it
 - what differs from the original and which decisions the user may want to change

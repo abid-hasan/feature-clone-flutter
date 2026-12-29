@@ -2,7 +2,7 @@
 
 Read [device.md](device.md), [explore.md](explore.md) and [report.md](report.md) for the tool. Its safety limits apply. This page changes the scope: explore.md is written for surveying a whole app, while here only the requested features matter, in full detail.
 
-Use `--out <project>/.feature-clone/<package>/research` and one `--slug` for the whole run. Take the package ID from the `id=` part of the Play link.
+Use `--out <work folder>/research` and one `--slug` for the feature. Take the package ID from the `id=` part of the Play link.
 
 ## Find them
 
