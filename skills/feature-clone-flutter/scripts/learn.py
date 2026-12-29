@@ -144,6 +144,8 @@ def publish(message, push):
     if git("diff", "--cached", "--name-only"):
         git("commit", "-q", "-m", message)
     if push:
+        # Another loop may have pushed from its own clone of the skill.
+        git("pull", "-q", "--rebase")
         git("push", "-q")
     print("  skill " + ("pushed: " if push else "committed: ") + message, flush=True)
 
