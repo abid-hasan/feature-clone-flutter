@@ -4,6 +4,7 @@ One row per round of the [learning loop](skills/feature-clone-flutter/references
 
 | Date | Kind of feature | Round | Result | Change in the skill |
 |---|---|---|---|---|
+| 2026-12-29 | Guided handwriting | 5 | not yet | Verify progress before retrying and vary sample timing across joins, nearby paths and off-centre finishes |
 | 2026-12-29 | Guided handwriting | 4 | not yet | Pair wrong turns with wobbly correct gestures from the same area and retry both just beyond the branch detection range |
 | 2026-12-29 | Guided handwriting | 3 | not yet | Retry competing paths after resuming, verify the item on screen and inspect joins and cropped cues on the final sheet |
 | 2026-12-29 | Guided handwriting | 2 | not yet | Compare starts, turns and loop direction against independent observations and retry completed branches from off centre |
