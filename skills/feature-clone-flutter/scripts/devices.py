@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import fcntl
 import json
+import re
 import subprocess
 import sys
 import time
@@ -44,6 +45,12 @@ def leases(pool):
         data = json.loads(path.read_text()) if path.exists() else {}
         yield data
         path.write_text(json.dumps(data, indent=1))
+
+
+def front(serial):
+    out = adb(serial, "dumpsys", "activity", "activities")
+    found = re.search(r"topResumedActivity.*?\bu\d+\s+([\w.]+)/", out)
+    return found.group(1) if found else "unknown"
 
 
 def take(pool, owner, needs=None, wait=100):
@@ -87,6 +94,10 @@ def main():
     b.add_argument("--owner", required=True)
     b = subs.add_parser("build", help="run one build command when no other build runs")
     b.add_argument("command", nargs=argparse.REMAINDER)
+    b = subs.add_parser("input", help="send one 'adb shell input' action, only while the given app is in front")
+    b.add_argument("serial")
+    b.add_argument("package")
+    b.add_argument("action", nargs=argparse.REMAINDER, help="for example: tap 540 1200")
     subs.add_parser("status")
     a = p.parse_args()
     if a.cmd == "take":
@@ -96,6 +107,11 @@ def main():
         print(serial)
     elif a.cmd == "give":
         give(a.pool, a.owner)
+    elif a.cmd == "input":
+        seen = front(a.serial)
+        if seen != a.package:
+            sys.exit(f"Nothing sent: {seen} is in front, not {a.package}. Open the app again by its package name.")
+        adb(a.serial, "input", *a.action)
     elif a.cmd == "build":
         a.pool.mkdir(parents=True, exist_ok=True)
         with (a.pool / "build.lock").open("a") as lock:

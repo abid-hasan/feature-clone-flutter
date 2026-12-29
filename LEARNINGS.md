@@ -4,3 +4,4 @@ One row per round of the [learning loop](skills/feature-clone-flutter/references
 
 | Date | Kind of feature | Round | Result | Change in the skill |
 |---|---|---|---|---|
+| 2026-12-29 | Colour names | 1 | not yet | The taught thing is shown as plainly as in the original; short tests on a sample; on a phone no input goes to another app |

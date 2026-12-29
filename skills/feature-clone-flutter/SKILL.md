@@ -56,7 +56,7 @@ Follow [references/study.md](references/study.md). Map the user's feature names 
 - **Behaviour**: screens, steps, every state, feedback, sounds, with its reference screenshots. Mark guesses. List what could not be observed (paid, locked, crashed) and how you will fill that gap.
 - **Content**: every item in order, or the path of a data file that lists them.
 - **In our app**: where the user enters it, which existing screens and widgets it reuses, the new files and the layer each belongs to, its text in every language the app supports, and how it behaves for the app's own options (age groups, themes, languages, tablet, offline).
-- **Changes**: what is deliberately different from the original.
+- **Changes**: what is deliberately different from the original. Our look applies to the frame around the content. How the original shows the thing being taught (a plain colour, a bare shape, a letter) stays as it is, unless the user's notes say otherwise.
 - **Done when**: a short checklist to try on the emulator.
 
 If the project already has the feature or part of it, extend that instead of making a second one.
@@ -82,7 +82,9 @@ Run our app on the selected device and go through every "Done when" item. On an 
 1. **Beside the original**: is a step, state, control or item missing? The look is meant to differ.
 2. **Beside our own existing screens**: would someone see that this screen came from elsewhere? Compare colours, type, spacing, corner shapes, picture style, header, back button and motion.
 
-Also check a small phone, a tablet or sideways layout if the app supports them, larger text, dark theme if there is one, each language, and coming back to the screen after leaving it. Open the screens you connected to, to see that they still work. Fix what you find and check again. Restore any emulator setting you changed.
+Keep testing short. When many items share the same code, try the first, one in the middle, the last and the two or three most unusual ones on the device, and look at the rest together on one contact sheet. Do not repeat a passed check.
+
+Also check once a small phone, a tablet or sideways layout if the app supports them, larger text, dark theme if there is one, each language, and coming back to the screen after leaving it. Open the screens you connected to, to see that they still work. Fix what you find and check again. Restore any emulator setting you changed.
 
 Then review the full change against the project's rules and `host.md`. `flutter analyze` must show nothing new, and a build must succeed.
 

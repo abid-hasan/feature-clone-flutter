@@ -21,6 +21,8 @@ You are the brain. The worker's report is a claim, not proof.
 4. **Check the look** beside our own existing screens.
 5. Run `flutter analyze` and a build.
 
+Test a sample, as in step 7 of the skill. Do not repeat what the worker's evidence already shows well; look for what it does not show.
+
 It **passes** when a user would find nothing missing or wrong, the app's look and architecture are kept, and older screens still work. Do not fail it for taste, or for deliberate differences recorded in the spec with a good reason. Things nobody could observe, or that need a human ear or a scholar, are reported and do not fail it.
 
 Do not change the project. Restore any device setting you changed.
