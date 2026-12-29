@@ -211,12 +211,13 @@ def main():
     p.add_argument("--worker", required=True, metavar="TOOL:MODEL:EFFORT")
     p.add_argument("--rounds", type=int, default=4, help="most rounds for one feature")
     p.add_argument("--hours", type=float, default=4, help="time limit of one agent run")
+    p.add_argument("--writable", type=Path, action="append", default=[], help="another folder the agents may write to")
     p.add_argument("--push", action="store_true", help="push the skill after every round")
     a = p.parse_args()
     a.project = a.project.resolve()
     if git("status", "--porcelain"):
         raise SystemExit(f"Commit or discard the open changes in {REPO} first.")
-    a.roots = tool_roots()
+    a.roots = [*tool_roots(), *(p.resolve() for p in a.writable)]
     os.environ["ANDROID_SERIAL"] = a.device
     base = a.project / ".feature-clone"
     base.mkdir(exist_ok=True)
