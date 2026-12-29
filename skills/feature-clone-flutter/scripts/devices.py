@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Share test devices and the build between agents that work at the same time."""
+import argparse
+import contextlib
+import fcntl
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+LEASE = 45 * 60
+
+
+def adb(serial, *args):
+    try:
+        return subprocess.run(["adb", "-s", serial, "shell", *args], capture_output=True, text=True, timeout=20).stdout
+    except subprocess.TimeoutExpired:
+        return ""
+
+
+def attached(pool):
+    """Serials that can be used now. Phones only when the owner allowed them in pool.json."""
+    config = json.loads((pool / "pool.json").read_text()) if (pool / "pool.json").exists() else {}
+    out = subprocess.run(["adb", "devices"], capture_output=True, text=True).stdout
+    serials = [line.split("\t")[0] for line in out.splitlines() if line.endswith("\tdevice")]
+    return [s for s in serials if s.startswith("emulator-") or config.get("phones")]
+
+
+def usable(serial, needs):
+    if not serial.startswith("emulator-"):
+        adb(serial, "input", "keyevent", "224")
+        if "isKeyguardShowing=true" in adb(serial, "dumpsys", "window").replace(" ", ""):
+            return False
+    return not needs or f"package:{needs}" in adb(serial, "pm", "list", "packages", needs).split()
+
+
+@contextlib.contextmanager
+def leases(pool):
+    pool.mkdir(parents=True, exist_ok=True)
+    with (pool / "lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        path = pool / "leases.json"
+        data = json.loads(path.read_text()) if path.exists() else {}
+        yield data
+        path.write_text(json.dumps(data, indent=1))
+
+
+def take(pool, owner, needs=None, wait=100):
+    """Return a serial that only this owner uses, or None. Asking again renews it."""
+    end = time.time() + wait
+    while True:
+        with leases(pool) as held:
+            now, here = time.time(), attached(pool)
+            for serial in [s for s, v in held.items() if v["until"] < now or s not in here]:
+                del held[serial]
+            mine = next((s for s, v in held.items() if v["owner"] == owner), None)
+            if mine and usable(mine, needs):
+                held[mine]["until"] = max(held[mine]["until"], now + LEASE)
+                return mine
+            if mine:
+                del held[mine]
+            for serial in here:
+                if serial not in held and usable(serial, needs):
+                    held[serial] = {"owner": owner, "until": now + LEASE}
+                    return serial
+        if time.time() > end:
+            return None
+        time.sleep(10)
+
+
+def give(pool, owner):
+    with leases(pool) as held:
+        for serial in [s for s, v in held.items() if v["owner"] == owner]:
+            del held[serial]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--pool", type=Path, required=True)
+    subs = p.add_subparsers(dest="cmd", required=True)
+    b = subs.add_parser("take", help="get a device, or renew the one you have")
+    b.add_argument("--owner", required=True)
+    b.add_argument("--needs", help="package that must already be installed")
+    b.add_argument("--wait", type=int, default=100, help="seconds to wait for a free device")
+    b = subs.add_parser("give", help="hand the device back")
+    b.add_argument("--owner", required=True)
+    b = subs.add_parser("build", help="run one build command when no other build runs")
+    b.add_argument("command", nargs=argparse.REMAINDER)
+    subs.add_parser("status")
+    a = p.parse_args()
+    if a.cmd == "take":
+        serial = take(a.pool, a.owner, a.needs, a.wait)
+        if not serial:
+            sys.exit("No device is free. Do other work and ask again later.")
+        print(serial)
+    elif a.cmd == "give":
+        give(a.pool, a.owner)
+    elif a.cmd == "build":
+        a.pool.mkdir(parents=True, exist_ok=True)
+        with (a.pool / "build.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            sys.exit(subprocess.run(a.command[a.command[:1] == ["--"]:]).returncode)
+    else:
+        with leases(a.pool) as held:
+            print(json.dumps({s: held.get(s, {}).get("owner", "free") for s in attached(a.pool)}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

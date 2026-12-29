@@ -9,7 +9,7 @@ python3 scripts/learn.py --project PATH --link 'PLAY LINK' --features features.j
 
 `features.json` is a list such as `[{"id": "colouring", "name": "Colour a picture", "notes": "all ages"}]`. Models can be mixed: `codex:MODEL:EFFORT` or `claude:MODEL:EFFORT`. Every round is one commit in the skill's repository, pushed with `--push`. Without write access leave `--push` out, or use a fork. Progress is in `<project>/.feature-clone/loop/`. Running the same command again continues where it stopped. The app itself is never committed.
 
-It runs from a git clone installed with `--link`, since a copied skill has no repository to commit to. To run two loops at once, give each its own clone of the skill, its own git worktree of the project and its own device.
+It runs from a git clone installed with `--link`, since a copied skill has no repository to commit to. To run several loops at once, give each its own clone of the skill and its own git worktree of the project, and the same `--pool FOLDER` instead of `--device`. `scripts/devices.py` then lends each attached device to one agent at a time and lets one build run at a time. Phones are used only when `FOLDER/pool.json` contains `{"phones": true}`, which needs the owner's permission.
 
 ## The review
 
