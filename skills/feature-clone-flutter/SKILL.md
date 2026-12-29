@@ -57,7 +57,7 @@ Follow [references/study.md](references/study.md). Map the user's feature names 
 - **Content**: every item in order, or the path of a data file that lists them.
 - **In our app**: where the user enters it, which existing screens and widgets it reuses, the new files and the layer each belongs to, its text in every language the app supports, and how it behaves for the app's own options (age groups, themes, languages, tablet, offline).
 - **Changes**: what is deliberately different from the original. Our look applies to the frame around the content. How the original shows the thing being taught (a plain colour, a bare shape, a letter) stays as it is, unless the user's notes say otherwise.
-- **Done when**: a short checklist. For an interaction with a threshold, include the closest passing and failing examples. If contact with a visible target counts, include its edges.
+- **Done when**: a short checklist. Include the closest passing and failing examples for thresholds. When contact counts, compare taps or strokes on the visible edge and just to either side in both apps. For taps on a shared boundary, record which target responds, if any.
 
 If the project already has the feature or part of it, extend that instead of making a second one.
 
