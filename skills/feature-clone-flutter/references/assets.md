@@ -10,6 +10,8 @@ Reuse what the project already has before making anything. New assets must look 
 
 Never from the studied app, its screenshots or its store page.
 
+When a real recording is required, read the uploader's description and licence for each file. Trace edits to the original recording. Check what actually made the sound. A matching title, tag or classifier result can also describe an imitation. If the source is unclear or simulated, find a verified recording or follow the user's rule for missing material.
+
 For speech, use the project's existing voice system. If it plays files and falls back to text to speech, follow its naming and list the lines that need recording. Do not put generated speech in as final audio.
 
 Arabic, Qur'an, hadith, duas, religious rhymes and translations: take the text from a reliable source, record the source, and list it for a human check. Never write or complete such text from memory.
@@ -22,4 +24,4 @@ Arabic, Qur'an, hadith, duas, religious rhymes and translations: take the text f
 
 ## Record
 
-One row per new file in `assets.csv`: `file,item,source,license,status`. Status is `ok` (the licence allows release, with any credit noted), `generated`, or `replace-before-release`. An unknown licence means `replace-before-release`. If the project keeps its own asset or credit list, add the rows there too.
+One row per new file in `assets.csv`: `file,item,source,license,status`. Status is `ok` (the licence allows release, with any credit noted), `generated`, or `replace-before-release`. An unknown licence means `replace-before-release`. Keep the project's asset or credit list in its own format. Before appending, check the rows against its header, open each source link and match it to the file. In an append-only list, give replacements new filenames and append only new rows. Leave existing rows untouched.

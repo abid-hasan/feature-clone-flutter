@@ -5,6 +5,7 @@ One row per round of the [learning loop](skills/feature-clone-flutter/references
 | Date | Kind of feature | Round | Result | Change in the skill |
 |---|---|---|---|---|
 | 2026-12-29 | Picture colouring | 2 | passed | no change |
+| 2026-12-29 | Recorded sounds | 1 | not yet | Verify what made each sound from the original source and validate links and columns before appending asset records |
 | 2026-12-29 | Number tracing | 2 | passed | no change |
 | 2026-12-29 | Illustrated vocabulary | 2 | passed | no change |
 | 2026-12-29 | Multiplication tables | 2 | passed | no change |
