@@ -54,21 +54,22 @@ def front(serial):
     return found.group(1) if found else "unknown"
 
 
-def take(pool, owner, needs=None, wait=100):
+def take(pool, owner, needs=None, wait=100, emulator=False):
     """Return a serial that only this owner uses, or None. Asking again renews it."""
     end = time.time() + wait
     while True:
         with leases(pool) as held:
             now, here = time.time(), attached(pool)
+            fits = [s for s in here if s.startswith("emulator-") or not emulator]
             for serial in [s for s, v in held.items() if v["until"] < now or s not in here]:
                 del held[serial]
             mine = next((s for s, v in held.items() if v["owner"] == owner), None)
-            if mine and usable(mine, needs):
+            if mine in fits and usable(mine, needs):
                 held[mine]["until"] = max(held[mine]["until"], now + LEASE)
                 return mine
             if mine:
                 del held[mine]
-            for serial in here:
+            for serial in fits:
                 if serial not in held and usable(serial, needs):
                     held[serial] = {"owner": owner, "until": now + LEASE}
                     return serial
@@ -90,6 +91,7 @@ def main():
     b = subs.add_parser("take", help="get a device, or renew the one you have")
     b.add_argument("--owner", required=True)
     b.add_argument("--needs", help="package that must already be installed")
+    b.add_argument("--emulator", action="store_true", help="only an emulator, e.g. to change screen size or font scale")
     b.add_argument("--wait", type=int, default=100, help="seconds to wait for a free device")
     b = subs.add_parser("give", help="hand the device back")
     b.add_argument("--owner", required=True)
@@ -102,7 +104,7 @@ def main():
     subs.add_parser("status")
     a = p.parse_args()
     if a.cmd == "take":
-        serial = take(a.pool, a.owner, a.needs, a.wait)
+        serial = take(a.pool, a.owner, a.needs, a.wait, a.emulator)
         if not serial:
             sys.exit("No device is free. Do other work and ask again later.")
         print(serial)

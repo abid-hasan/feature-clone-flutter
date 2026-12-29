@@ -143,7 +143,7 @@ Write the review to {review} and the verdict to {verdict}.
 
 POOL = """shared with other agents. Take one only while you use it:
   python3 {tool} --pool {pool} take --owner {owner} --needs PACKAGE
-prints the serial that is yours now. Leave --needs out when you only test our app. Pass that serial to every command. Give it back as soon as you write code, draw or build:
+prints the serial that is yours now. Leave --needs out when you only test our app. Add --emulator only for checks that change screen size or font scale. Pass that serial to every command. Give it back as soon as you write code, draw or build:
   python3 {tool} --pool {pool} give --owner {owner}
 If none is free, do other work and ask again. Repeat take every 30 minutes while you use it. Never use a device you did not take. On a phone, send every tap, swipe, key and text for our app one by one through: python3 {tool} --pool {pool} input SERIAL PACKAGE tap X Y. It refuses when another app is in front. Others install their own build of our app, so install yours after every take, and restore changed settings before you give it back.
 Run every Android or iOS build through: python3 {tool} --pool {pool} build -- flutter build apk --debug"""
