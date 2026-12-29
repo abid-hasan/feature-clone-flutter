@@ -22,7 +22,7 @@ Extend with `start --deep '<feature>' --minutes N --steps N`, with a budget that
 - **Sound.** Note what starts playback. For a sequence, select a middle item, play, pause and play again. Record where it starts, resumes and ends using visible cues. Audio is unchecked unless someone heard it.
 - **Options.** Settings that change this feature.
 
-When a teaching source takes priority, keep its instructions separate from observations of the app. Check that each cited example shows the action being taught, including its direction and order. Distinguish changes of direction from breaks in a continuous movement. Record which source settled a conflict and why.
+When a teaching source takes priority, record its steps independently of the app and implementation. For each step note the start, first movement, turns, end and any required pause or lift. A numbered arrow may mark a turn within one movement. Verify that each cited example shows the action, direction and order. Record which source settled a conflict and why. Derive differences from these observations, including steps with matching counts but different movements.
 
 `type` in the tool accepts only profile and maths-gate values. If the feature itself needs text, such as a search box, send harmless sample text with `adb -s SERIAL shell input text` and run `screen` again.
 
