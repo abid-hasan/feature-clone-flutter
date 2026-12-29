@@ -82,11 +82,11 @@ Run our app on the selected device and go through every "Done when" item. On an 
 1. **Beside the original**: is a step, state, control or item missing? The look is meant to differ.
 2. **Beside our own existing screens**: would someone see that this screen came from elsewhere? Compare colours, type, spacing, corner shapes, picture style, header, back button and motion.
 
-Keep testing short. For items sharing code, try the first, middle, last and a few unusual ones on the device. Check the rest on a contact sheet. Do not repeat a passed check.
+Keep testing short. For items sharing code, try the first, middle, last and a few unusual ones on the device. Verify the visible item before acting and before counting a result. Check the rest on the final contact sheet, including the edges of each source crop for missing cues. Do not repeat a passed check.
 
-For ordered actions, trace each finished example from the teaching source’s start through each turn to its end. Compare with the matching original states and update the differences after edits. On loops check the first movement and which side comes first. Look for gaps, repeated work and cues hidden by earlier steps.
+For ordered actions, trace each finished example from the teaching source’s start through each turn to its end. Compare with the matching original states and update the differences after edits. On loops check the first movement and which side comes first. Inspect joins on the centre lines without labels or thick fills. Check for gaps, repeated work and cues hidden by earlier steps.
 
-For guided gestures, follow the visible cues independently of the stored path. At shared starts, try both a later branch and an already completed one, including a touch just off centre. Check that wrong attempts leave progress and feedback unchanged. Try lifting and resuming, and short steps.
+For guided gestures, follow the visible cues independently of the stored path. At forks, try later and completed branches and the reverse of a crossing path. Repeat just after a short correct start, lifting and resuming off centre. Compare progress and feedback immediately before and after each wrong attempt. Both must stay unchanged. Check joined steps with and without lifting.
 
 Check once on a small phone, a tablet or sideways layout if supported, with larger text, each theme and language, and after returning. When neighbouring cards peek into view, tap each side and check that the action, highlight and audio target the item tapped. For animated feedback, check what stays visible with motion disabled. Check connected screens, fix faults and recheck them. Restore any emulator setting you changed.
 
