@@ -14,13 +14,15 @@ Do not survey unrelated sections or try to raise the coverage total. Finish such
 
 Extend with `start --deep '<feature>' --minutes N --steps N`, with a budget that fits its size, and again if something is still missing. For each feature record:
 
-- **All items.** Scroll every list to its end. Note name, order and group. explore.md stops at one example per mechanic. Do not stop there for content. When a long set clearly follows a known order (A–Z, 1–100), check the start, the middle and the end.
-- **All states.** First entry, default, selected, correct, wrong, finished, empty, locked, popups, and where back goes from each.
+- **All items.** Scroll to the end and note name, order and group. Sampling a predictable list checks its order only. When each item teaches a different sequence, record each one. Match the visible selection and content to each record and check for duplicate or shifted screenshots.
+- **All states.** First entry, default, selected, correct, wrong, finished, empty, locked, popups, and where back goes from each. Follow ordered actions until the whole item finishes. A reward can mark just one step. Tie each step to an observed transition, leave unseen steps unknown and derive totals and differences from the verified record.
 - **Rules.** What counts as correct, how it advances, what repeats, what is saved after `restart`, any limits, timers and scoring.
 - **Input.** Tap, hold, drag, trace, type, shake. Note sizes and tolerance roughly.
 - **Motion.** `clip` for animations that carry meaning.
 - **Sound.** Note what starts playback. For a sequence, select a middle item, play, pause and play again. Record where it starts, resumes and ends using visible cues. Audio is unchecked unless someone heard it.
 - **Options.** Settings that change this feature.
+
+When a teaching source takes priority, keep its instructions separate from observations of the app. Check that each cited example shows the action being taught, including its direction and order. Distinguish changes of direction from breaks in a continuous movement. Record which source settled a conflict and why.
 
 `type` in the tool accepts only profile and maths-gate values. If the feature itself needs text, such as a search box, send harmless sample text with `adb -s SERIAL shell input text` and run `screen` again.
 
