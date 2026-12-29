@@ -29,12 +29,16 @@ def attached(pool):
     return [s for s in serials if s.startswith("emulator-") or config.get("phones")]
 
 
-def usable(serial, needs):
+def installed(serial, package):
+    return f"package:{package}" in adb(serial, "pm", "list", "packages", package).split()
+
+
+def usable(serial):
     if not serial.startswith("emulator-"):
         adb(serial, "input", "keyevent", "224")
         if "isKeyguardShowing=true" in adb(serial, "dumpsys", "window").replace(" ", ""):
             return False
-    return not needs or f"package:{needs}" in adb(serial, "pm", "list", "packages", needs).split()
+    return True
 
 
 @contextlib.contextmanager
@@ -64,15 +68,17 @@ def take(pool, owner, needs=None, wait=100, emulator=False):
             for serial in [s for s, v in held.items() if v["until"] < now or s not in here]:
                 del held[serial]
             mine = next((s for s, v in held.items() if v["owner"] == owner), None)
-            if mine in fits and usable(mine, needs):
+            if mine in fits and usable(mine):
                 held[mine]["until"] = max(held[mine]["until"], now + LEASE)
                 return mine
             if mine:
                 del held[mine]
-            for serial in fits:
-                if serial not in held and usable(serial, needs):
-                    held[serial] = {"owner": owner, "until": now + LEASE}
-                    return serial
+            free = [s for s in fits if s not in held and usable(s)]
+            if needs:
+                free.sort(key=lambda s: not installed(s, needs))
+            if free:
+                held[free[0]] = {"owner": owner, "until": now + LEASE}
+                return free[0]
         if time.time() > end:
             return None
         time.sleep(10)
@@ -90,7 +96,7 @@ def main():
     subs = p.add_subparsers(dest="cmd", required=True)
     b = subs.add_parser("take", help="get a device, or renew the one you have")
     b.add_argument("--owner", required=True)
-    b.add_argument("--needs", help="package that must already be installed")
+    b.add_argument("--needs", help="studied package; a device that has it is preferred")
     b.add_argument("--emulator", action="store_true", help="only an emulator, e.g. to change screen size or font scale")
     b.add_argument("--wait", type=int, default=100, help="seconds to wait for a free device")
     b = subs.add_parser("give", help="hand the device back")
@@ -108,6 +114,9 @@ def main():
         if not serial:
             sys.exit("No device is free. Do other work and ask again later.")
         print(serial)
+        if a.needs and not installed(serial, a.needs):
+            print(f"{a.needs} is not on it yet. Install it from the Play Store: scout.py install --package {a.needs}",
+                  file=sys.stderr)
     elif a.cmd == "give":
         give(a.pool, a.owner)
     elif a.cmd == "input":
