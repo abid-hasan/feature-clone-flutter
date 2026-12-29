@@ -57,7 +57,7 @@ Follow [references/study.md](references/study.md). Map the user's feature names 
 - **Content**: every item in order, or the path of a data file that lists them.
 - **In our app**: where the user enters it, which existing screens and widgets it reuses, the new files and the layer each belongs to, its text in every language the app supports, and how it behaves for the app's own options (age groups, themes, languages, tablet, offline).
 - **Changes**: what is deliberately different from the original. Our look applies to the frame around the content. How the original shows the thing being taught (a plain colour, a bare shape, a letter) stays as it is, unless the user's notes say otherwise.
-- **Done when**: a short checklist to try on the emulator.
+- **Done when**: a short checklist. For an interaction with a threshold, include the closest passing and failing examples. If contact with a visible target counts, include its edges.
 
 If the project already has the feature or part of it, extend that instead of making a second one.
 
@@ -69,7 +69,7 @@ Follow [references/assets.md](references/assets.md). Match the style of the pict
 
 Work through one feature at a time, following the pattern of the reference feature in `host.md` file by file: same folders, layers, naming, state handling, dependency injection, navigation, error and loading states, localisation, analytics, and generated-code steps.
 
-- Use the project's theme values and shared widgets. A new hard-coded colour, text style, radius or spacing needs a reason in `decisions.md`.
+- Use the project's theme values and shared widgets. When changing a shared style, check which screens override it and which must keep their old style. Explain new hard-coded values in `decisions.md`.
 - Keep content in the kind of data file the project already uses.
 - Add a package only when Flutter and the current dependencies cannot do the job. Prefer what the project already uses. Log it.
 - Touch existing files only where the feature connects to them. No side refactors.
@@ -84,7 +84,7 @@ Run our app on the selected device and go through every "Done when" item. On an 
 
 Keep testing short. When many items share the same code, try the first, one in the middle, the last and the two or three most unusual ones on the device, and look at the rest together on one contact sheet. Do not repeat a passed check.
 
-Also check once a small phone, a tablet or sideways layout if the app supports them, larger text, dark theme if there is one, each language, and coming back to the screen after leaving it. Open the screens you connected to, to see that they still work. Fix what you find and check again. Restore any emulator setting you changed.
+Check once on a small phone, a tablet or sideways layout if supported, with larger text, each theme and language, and after returning. For animated feedback, check what stays visible with motion disabled. Check connected screens, fix faults and recheck them. Restore any emulator setting you changed.
 
 Then review the full change against the project's rules and `host.md`. `flutter analyze` must show nothing new, and a build must succeed.
 
