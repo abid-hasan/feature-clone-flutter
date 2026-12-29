@@ -19,7 +19,7 @@ Extend with `start --deep '<feature>' --minutes N --steps N`, with a budget that
 - **Rules.** What counts as correct, how it advances, what repeats, what is saved after `restart`, any limits, timers and scoring.
 - **Input.** Tap, hold, drag, trace, type, shake. Note sizes and tolerance roughly.
 - **Motion.** `clip` for animations that carry meaning.
-- **Sound.** Which actions seem to play something. It is unheard unless someone heard it.
+- **Sound.** Note what starts playback. For a sequence, select a middle item, play, pause and play again. Record where it starts, resumes and ends using visible cues. Audio is unchecked unless someone heard it.
 - **Options.** Settings that change this feature.
 
 `type` in the tool accepts only profile and maths-gate values. If the feature itself needs text, such as a search box, send harmless sample text with `adb -s SERIAL shell input text` and run `screen` again.

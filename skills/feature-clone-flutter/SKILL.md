@@ -84,7 +84,7 @@ Run our app on the selected device and go through every "Done when" item. On an 
 
 Keep testing short. When many items share the same code, try the first, one in the middle, the last and the two or three most unusual ones on the device, and look at the rest together on one contact sheet. Do not repeat a passed check.
 
-Check once on a small phone, a tablet or sideways layout if supported, with larger text, each theme and language, and after returning. For animated feedback, check what stays visible with motion disabled. Check connected screens, fix faults and recheck them. Restore any emulator setting you changed.
+Check once on a small phone, a tablet or sideways layout if supported, with larger text, each theme and language, and after returning. When neighbouring cards peek into view, tap each side and check that the action, highlight and audio target the item tapped. For animated feedback, check what stays visible with motion disabled. Check connected screens, fix faults and recheck them. Restore any emulator setting you changed.
 
 Then review the full change against the project's rules and `host.md`. `flutter analyze` must show nothing new, and a build must succeed.
 
