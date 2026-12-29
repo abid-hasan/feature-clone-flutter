@@ -280,6 +280,8 @@ def interact(dev, s, args, before_input=None):
         home = LAUNCHERS | dev.launchers()
         if front in {"unknown", *home}:
             raise Error("No app or external sheet to return from. Use open.")
+        if dev.phone:
+            focus_ok(dev, pkg)
         dev.shell("input", "keyevent", "4")
         s.pop("pending_target",None)
         s.pop("last", None)

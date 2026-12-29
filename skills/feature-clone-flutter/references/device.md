@@ -27,6 +27,8 @@ During an active pass, `open` relaunches the same package. `reset` clears data f
 
 ## Using a phone
 
+For both the studied app and your own build, send one navigation action at a time. Check that the expected package is in front immediately before each input or capture. Never queue taps after Back. Check focus again, then inspect the new screen before choosing a target. If focus is unknown or outside the expected app, stop the sequence without touching or capturing that screen. If locked, wait for the owner to unlock it. Reopen the intended app by package and inspect it afresh. Discard any screenshot showing a personal notification.
+
 A phone can run apps that refuse to install on an emulator. It also holds somebody's accounts, messages and payment method. Use it only when the operator chose it. A spare phone with its own Google account is safest, because apps that need an account are signed in with the first Google account on the phone.
 
 Ask the operator to do these steps. The tool checks the last one, and never changes a phone setting itself.

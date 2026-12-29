@@ -77,7 +77,7 @@ Work through one feature at a time, following the pattern of the reference featu
 
 ## 7. Compare
 
-Run our app on the emulator and go through every "Done when" item. Take a screenshot of each new screen and look at it twice:
+Run our app on the selected device and go through every "Done when" item. On an approved phone, follow the [phone safeguards](references/device.md#using-a-phone) in both apps. Verify the foreground package before each input and inspect the destination after Back before doing anything else. Take a screenshot of each new screen and look at it twice:
 
 1. **Beside the original**: is a step, state, control or item missing? The look is meant to differ.
 2. **Beside our own existing screens**: would someone see that this screen came from elsewhere? Compare colours, type, spacing, corner shapes, picture style, header, back button and motion.
