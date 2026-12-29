@@ -17,7 +17,7 @@ Arabic, Qur'an, hadith, duas, religious rhymes and translations: take the text f
 ## Handling
 
 - Download into an empty folder inside the work folder. Check the type (`file`, `magick identify`) before copying into the project.
-- Look at every picture, or a contact sheet of them. Replace a wrong subject, watermark, cut edge or odd style.
+- Check every picture on a contact sheet. For details that teach a fact, zoom in on the full image and compare it with the in-app crops. Count the parts and check how they connect. A crop can hide an error that another view reveals. Replace inaccurate, watermarked, poorly cropped or mismatched art.
 - Follow the project's folders, names, sizes, density variants and format. Register them in `pubspec.yaml` the way it already does. Keep file sizes close to those of similar assets.
 
 ## Record
