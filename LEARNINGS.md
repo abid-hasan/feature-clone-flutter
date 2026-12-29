@@ -5,6 +5,7 @@ One row per round of the [learning loop](skills/feature-clone-flutter/references
 | Date | Kind of feature | Round | Result | Change in the skill |
 |---|---|---|---|---|
 | 2026-12-29 | Number tracing | 2 | passed | no change |
+| 2026-12-29 | Illustrated vocabulary | 2 | passed | no change |
 | 2026-12-29 | Picture colouring | 1 | not yet | Compare taps on shared boundaries and either side, and inspect illustrations for detached or fused parts |
 | 2026-12-29 | Illustrated vocabulary | 1 | not yet | Check the number and placement of parts in the full illustration and its in-app crops |
 | 2026-12-29 | Vocabulary cards | 2 | passed | no change |
