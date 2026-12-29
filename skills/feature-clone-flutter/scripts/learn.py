@@ -43,6 +43,7 @@ def command(spec, cwd, roots, answer):
     if tool == "claude":
         dirs = [x for p in roots for x in ("--add-dir", str(p))]
         return ["claude", "-p", "--model", model, "--effort", effort, "--permission-mode", "acceptEdits",
+                "--strict-mcp-config",  # several agents share one computer
                 "--allowedTools", "Bash,Read,Edit,Write,WebFetch,WebSearch", *dirs]
     raise SystemExit(f"Unknown tool in {spec}. Use codex:MODEL:EFFORT or claude:MODEL:EFFORT.")
 
