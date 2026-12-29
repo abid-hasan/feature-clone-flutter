@@ -4,6 +4,7 @@ One row per round of the [learning loop](skills/feature-clone-flutter/references
 
 | Date | Kind of feature | Round | Result | Change in the skill |
 |---|---|---|---|---|
+| 2026-12-29 | Vocabulary cards | 1 | not yet | Check each age and language variant for complete sentences and the target word before listing voice lines |
 | 2026-12-29 | Calendar names | 1 | passed | no change |
 | 2026-12-29 | Letter tracing | 2 | passed | no change |
 | 2026-12-29 | Shape names | 1 | passed | no change |

@@ -70,7 +70,7 @@ Follow [references/assets.md](references/assets.md). Match the style of the pict
 Work through one feature at a time, following the pattern of the reference feature in `host.md` file by file: same folders, layers, naming, state handling, dependency injection, navigation, error and loading states, localisation, analytics, and generated-code steps.
 
 - Use the project's theme values and shared widgets. When changing a shared style, check which screens override it and which must keep their old style. Explain new hard-coded values in `decisions.md`.
-- Keep content in the kind of data file the project already uses.
+- Keep content in the project's usual data files. Before listing lines for recording, read every language and age variant alongside its subject. Where a sentence is required, check that even the shortest version is a complete sentence using the word being taught.
 - Add a package only when Flutter and the current dependencies cannot do the job. Prefer what the project already uses. Log it.
 - Touch existing files only where the feature connects to them. No side refactors.
 - After each feature, run the generators the project uses, `flutter analyze`, and the app.
