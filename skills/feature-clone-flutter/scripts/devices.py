@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import fcntl
 import json
+import os
 import re
 import subprocess
 import sys
@@ -116,7 +117,9 @@ def main():
         a.pool.mkdir(parents=True, exist_ok=True)
         with (a.pool / "build.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            sys.exit(subprocess.run(a.command[a.command[:1] == ["--"]:]).returncode)
+            # A Gradle daemon left by a sandboxed agent cannot write to another agent's folder.
+            env = {**os.environ, "GRADLE_OPTS": os.environ.get("GRADLE_OPTS", "") + " -Dorg.gradle.daemon=false"}
+            sys.exit(subprocess.run(a.command[a.command[:1] == ["--"]:], env=env).returncode)
     else:
         with leases(a.pool) as held:
             print(json.dumps({s: held.get(s, {}).get("owner", "free") for s in attached(a.pool)}, indent=1))
