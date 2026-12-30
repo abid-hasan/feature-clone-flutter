@@ -1,10 +1,26 @@
 # Feature Clone for Flutter
 
-A skill for Claude Code and Codex. Give it a Play Store link and the names of the features you want. The agent studies those features on an Android emulator, reads how your Flutter app looks and is built today, and then builds the features inside your project. It works to the end without stopping for approval.
+A Claude Code and Codex skill for adding features to an existing Flutter project. Start with a Feature Scout report, a Notion tracker or a Play Store link.
 
 The behaviour comes from the other app. The look, architecture and conventions come from yours. The skill never takes images, audio, text files or code from the other app.
 
-## Use
+## Implement features from Notion
+
+Open your Flutter project in the lead session. In Codex, choose **Astra High** if available and paste this prompt with your tracker link.
+
+```text
+$feature-clone-flutter <Notion tracker URL>
+প্রথম ৪টি Todo ফিচার বানাও। একসাথে ২টি আলাদা Sol High সেশন চালাও।
+প্রতি ফিচারে আলাদা ওয়ার্কট্রি নাও। তুমি রিভিউ করে চেকলিস্ট দেখাও।
+```
+
+In Claude Code use `/feature-clone-flutter` and specify the worker model available there. For a rehearsal add “শুধু প্ল্যান দেখাও, কাজ শুরু করো না।” You can also give exact row links or a local Feature Scout brief. A connected Notion account is needed only for live tracker access.
+
+The lead checks existing code, assigns one feature per worker and queues overlapping edits. Each available device serves one session at a time. The lead reviews code and screenshots before reporting results. The host must support the requested sessions and models. The skill cannot switch the current chat's model.
+
+The tracker stays read-only unless you request updates. To sync progress add “একই সারিতে স্ট্যাটাস আর আমাদের অ্যাপের স্ক্রিনশট আপডেট করো।” Git commits, merges and pushes require separate instructions. To resume, give the same run folder and ask the lead to continue. See the [queue and review guide](skills/feature-clone-flutter/references/tracker.md).
+
+## Implement directly from a Play Store link
 
 Open your Flutter project and write, in Claude Code:
 
@@ -42,7 +58,7 @@ Your look is read again on every run, so a redesign needs no change to the skill
 
 ## Learning loop
 
-For several features, or to make the skill better while it works, use two models:
+For an explicit skill-improvement run with permission to commit to the skill repository, use two models:
 
 1. A worker builds one feature with the skill.
 2. A stronger model, the brain, compares the result with the original app and with yours.

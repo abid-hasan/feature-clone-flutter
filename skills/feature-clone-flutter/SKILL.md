@@ -1,21 +1,27 @@
 ---
 name: feature-clone-flutter
-description: Bring chosen features of another Android app into the user's existing Flutter app. Takes a Play Store link and feature names, studies those features on an emulator, reads the current look, architecture and conventions of the Flutter project, makes or collects the assets, builds the features natively in the project and compares both apps, all in one uninterrupted run. Use for "clone this feature into our app", "add their tracing module to ours", "<Play Store link> এর এই ফিচারগুলো আমাদের অ্যাপে আনো", "ওদের মতো এই ফিচারটা বানাও". Not for creating a whole new app, and not for research or a feature report alone.
+description: Implement selected features in an existing Flutter app from Feature Scout briefs, Notion tracker rows or a Play Store link. Supports a lead reviewing parallel single-feature sessions in isolated worktrees, device QA and optional tracker updates. Use for "build these Todo features", "clone this feature into our app", "ট্র্যাকার থেকে ফিচারগুলো প্যারালালে বানাও" or "ওদের মতো এই ফিচারটা বানাও". Excludes research alone and whole new apps.
 ---
 
 # Feature Clone for Flutter
 
-Input: a Play Store link or package ID, one or more feature names, and optional notes. Output: those features working inside the current Flutter project, looking as if the project's own team had made them.
+Input can be a tracker, selected pages, a Feature Scout handoff, or a Play Store link or package ID with feature names. Output is working code in the current Flutter project.
 
 The behaviour comes from the other app. The look, structure and conventions come from the user's app **as it is today**.
 
-## Run without stopping
+## Choose the workflow
+
+- **Assigned implementation worker**. Follow only the worker section of [tracker.md](references/tracker.md) and the build steps below for your assigned row. Never start other workers.
+- **Tracker, Feature Scout handoff, parallel implementation or resume**. Read [tracker.md](references/tracker.md) first. Its lead coordinates steps 1–8, including device allocation and independent acceptance. A tracker can supply the source link and feature names. This route does not run the learning loop.
+- **Direct Play Store request**. Use the steps below. Use the learning loop only for an explicit request to improve the skill over successive rounds.
+
+## Direct run
 
 Ask only when the link, the feature names or the Flutter project is missing, and ask it all at the start. Otherwise work to the end without questions or approval stops. Being asked to run this skill covers downloading and generating assets. When a choice comes up, take the option closest to how the project already does things, write it with the reason in `decisions.md`, and go on. If one feature is blocked, record why and continue with the others.
 
 ## Several features, or a run that should improve the skill
 
-When the user wants features built one by one with a stronger model checking a worker, or asks for the learning loop, read [references/learning.md](references/learning.md) and start its script. If your prompt already names you the worker or the brain of that loop, do only that part.
+For the explicit learning loop, read [references/learning.md](references/learning.md). Its script commits changes to the skill repository on each round. Run only with permission for those commits, and use --push only with permission to publish. If your prompt already names you the worker or the brain of that loop, do only that part.
 
 ## Limits
 
