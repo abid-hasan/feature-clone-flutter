@@ -18,7 +18,13 @@ In Claude Code use `/feature-clone-flutter` and specify the worker model availab
 
 The lead checks existing code, assigns one feature per worker and queues overlapping edits. Each available device serves one session at a time. The lead reviews code and screenshots before reporting results. The host must support the requested sessions and models. The skill cannot switch the current chat's model.
 
-The tracker stays read-only unless you request updates. To sync progress add “একই সারিতে স্ট্যাটাস আর আমাদের অ্যাপের স্ক্রিনশট আপডেট করো।” Git commits, merges and pushes require separate instructions. To resume, give the same run folder and ask the lead to continue. See the [queue and review guide](skills/feature-clone-flutter/references/tracker.md).
+### How features are delivered
+
+After review, the lead opens **one pull request per feature** from its own branch when authorized. The lead follows your instructions and applicable AGENTS.md or CLAUDE.md. If permission is missing, the changes stay in their worktrees. Your local main stays untouched. Merging requires explicit authorization.
+
+The tracker stays read-only unless you request updates. Add “Notion আপডেট করো।” to sync progress, target screenshots and the verified PR link to each matching row. An open PR stays in review until merged unless your project defines another completion rule.
+
+To resume, give the same run folder and ask the lead to continue. See the [queue and review guide](skills/feature-clone-flutter/references/tracker.md).
 
 ## Implement directly from a Play Store link
 
@@ -54,7 +60,7 @@ In Codex start with `$feature-clone-flutter` instead. Notes are optional. Ordina
 6. Compares the result with the original and with your own screens, then fixes what is off
 7. Reports what is done, what differs and what nobody checked
 
-Your look is read again on every run, so a redesign needs no change to the skill. Notes and screenshots go to `.feature-clone/` in the project, which ignores itself in git. The skill does not commit.
+Your look is read again on every run, so a redesign needs no change to the skill. Notes and screenshots go to `.feature-clone/` in the project, which ignores itself in git. Git actions follow your permissions.
 
 ## Learning loop
 
